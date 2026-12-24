@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  xcode:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build DGCoreUI
+        uses: digital-generalists/ci-workflows/xcode-build@48fdea5e2b70cd388fb0dd701305638a6f68080d
+        with:
+          kind: project
+          path: apple/ios/core-ui/DGCoreUI.xcodeproj
+          scheme: DGCoreUI
+      - name: Build ReferenceImplementation
+        uses: digital-generalists/ci-workflows/xcode-build@48fdea5e2b70cd388fb0dd701305638a6f68080d
+        with:
+          kind: project
+          path: apple/ios/core-ui/DGCoreUI.xcodeproj
+          scheme: ReferenceImplementation
+
+  ci-ok:
+    needs: [xcode]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - uses: digital-generalists/ci-workflows/gate@48fdea5e2b70cd388fb0dd701305638a6f68080d
+        with:
+          needs: ${{ toJSON(needs) }}

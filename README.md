@@ -195,6 +195,8 @@ Releases are tagged `vX.Y.Z`. A push or merge to `main` deploys and publishes no
 
 `.setup/add-devcontainer.sh` fetches the newest configurations from the default branch of its source repository, but only when someone runs it.
 
+Every pull request and every push to `main` ends in one check, `ci-ok`. It builds the `DGCoreUI` and `ReferenceImplementation` schemes for the iOS simulator, without signing. `ci-ok` is red when a step fails or a job is skipped, and merging to `main` needs a pull request with a green `ci-ok`.
+
 ### Left out
 
 | Step | Why |
