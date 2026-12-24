@@ -27,13 +27,13 @@ jobs:
       - name: Xcode version
         run: xcodebuild -version
       - name: Build DGCoreUI
-        uses: digital-generalists/ci-workflows/xcode-build@bf048eb0b8fcf725498a242d0364962fcc44ad29
+        uses: digital-generalists/ci-workflows/xcode-build@v1
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
           scheme: DGCoreUI
       - name: Build ReferenceImplementation
-        uses: digital-generalists/ci-workflows/xcode-build@bf048eb0b8fcf725498a242d0364962fcc44ad29
+        uses: digital-generalists/ci-workflows/xcode-build@v1
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
@@ -46,6 +46,6 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - uses: digital-generalists/ci-workflows/gate@bf048eb0b8fcf725498a242d0364962fcc44ad29
+      - uses: digital-generalists/ci-workflows/gate@v1
         with:
           needs: ${{ toJSON(needs) }}
