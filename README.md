@@ -189,6 +189,21 @@ A devcontainer configuration for a tech stack can be installed with [`.setup/add
 ./.setup/add-devcontainer.sh <stack> --full  # install a stack into .devcontainer/
 ```
 
+## CI/CD
+
+Releases are tagged `vX.Y.Z`. A push or merge to `main` deploys and publishes nothing.
+
+`.setup/add-devcontainer.sh` fetches the newest configurations from the default branch of its source repository, but only when someone runs it.
+
+### Left out
+
+| Step | Why |
+|---|---|
+| Package publishing | A release is a tag. |
+| Unit tests | Not yet. There is no test target. |
+| CodeQL analysis | CodeQL does not read Objective-C. Xcode's analyzer is planned instead. |
+| Minimum coverage | There are no tests to measure. |
+
 ## Acknowledgments
 
 The `DGCoreUI` components were originally developed for, and extracted from, Digital Generalists applications, including Spiral.
