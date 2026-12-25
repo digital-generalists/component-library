@@ -65,6 +65,7 @@ component-library/
 │           │   ├── Notifications/         #     Notification manager and observer protocols
 │           │   ├── PresentationCards/     #     Presentation Cards component
 │           │   └── Toolshelf/             #     Tool Shelf component
+│           ├── DGCoreUITests/             #   Framework unit tests
 │           └── ReferenceImplementation/   #   SwiftUI reference application
 ├── .agents/                               # AI coding agent skills, personas, commands, and references
 ├── .setup/                                # Repository tooling (add-devcontainer.sh)
@@ -195,16 +196,15 @@ Releases are tagged `vX.Y.Z`. A push or merge to `main` deploys and publishes no
 
 `.setup/add-devcontainer.sh` fetches the newest configurations from the default branch of its source repository, but only when someone runs it.
 
-Every pull request and every push to `main` ends in one check, `ci-ok`. It builds the `DGCoreUI` and `ReferenceImplementation` schemes for the iOS simulator, without signing. `ci-ok` is red when a step fails or a job is skipped, and merging to `main` needs a pull request with a green `ci-ok`.
+Every pull request and every push to `main` ends in one check, `ci-ok`. It runs the `DGCoreUI` tests and builds the `ReferenceImplementation` scheme for the iOS simulator, without signing. The run states how many tests ran and shows the coverage of the `DGCoreUI` framework. A test file dropped into `apple/ios/core-ui/DGCoreUITests/` is enough to add a test. `ci-ok` is red when a test or another step fails or a job is skipped, and merging to `main` needs a pull request with a green `ci-ok`.
 
 ### Left out
 
 | Step | Why |
 |---|---|
 | Package publishing | A release is a tag. |
-| Unit tests | Not yet. There is no test target. |
 | CodeQL analysis | CodeQL does not read Objective-C. Xcode's analyzer is planned instead. |
-| Minimum coverage | There are no tests to measure. |
+| Minimum coverage | Coverage is reported without a required level. |
 
 ## Acknowledgments
 
