@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		8FDE42103091D000002F6D79 /* DGCoreUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FD8C452308D142700FC6E9A /* DGCoreUI.framework */; };
 		8FDE42113091D000002F6D79 /* DGCoreUI.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8FD8C452308D142700FC6E9A /* DGCoreUI.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		79B0CAE31469E9B007F4F066 /* DGCoreUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FD8C452308D142700FC6E9A /* DGCoreUI.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -18,6 +19,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 8FD8C451308D142700FC6E9A;
 			remoteInfo = MajicComponents;
+		};
+		5C6F0E712195E68481F26C72 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8FD8C44A308D142700FC6E9A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8FD8C451308D142700FC6E9A;
+			remoteInfo = DGCoreUI;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -36,6 +44,7 @@
 /* Begin PBXFileReference section */
 		8FD8C452308D142700FC6E9A /* DGCoreUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = DGCoreUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FDE41FA3091C232002F6D79 /* ReferenceImplementation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReferenceImplementation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		80AC5D3F10052701F3E1108A /* DGCoreUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DGCoreUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -83,6 +92,11 @@
 			path = ReferenceImplementation;
 			sourceTree = "<group>";
 		};
+		20D9843936F0B57E92229DF9 /* DGCoreUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DGCoreUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,6 +111,12 @@
 				8FDE42103091D000002F6D79 /* DGCoreUI.framework in Frameworks */,
 			);
 		};
+		AC77373A82BB5FCFB27D3C61 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				79B0CAE31469E9B007F4F066 /* DGCoreUI.framework in Frameworks */,
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -105,6 +125,7 @@
 			children = (
 				8FD8C454308D142700FC6E9A /* DGCoreUI */,
 				8FDE41FB3091C232002F6D79 /* ReferenceImplementation */,
+				20D9843936F0B57E92229DF9 /* DGCoreUITests */,
 				8FD8C453308D142700FC6E9A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -114,6 +135,7 @@
 			children = (
 				8FD8C452308D142700FC6E9A /* DGCoreUI.framework */,
 				8FDE41FA3091C232002F6D79 /* ReferenceImplementation.app */,
+				80AC5D3F10052701F3E1108A /* DGCoreUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -169,6 +191,26 @@
 			productReference = 8FDE41FA3091C232002F6D79 /* ReferenceImplementation.app */;
 			productType = "com.apple.product-type.application";
 		};
+		869AB2FFD1A9F6CF7852F2AC /* DGCoreUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 902E96EB2A4A71486EA50081 /* Build configuration list for PBXNativeTarget "DGCoreUITests" */;
+			buildPhases = (
+				1E0A4A623BD33E9AC308D1AD /* Sources */,
+				AC77373A82BB5FCFB27D3C61 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A12924798928BDBA83E487DF /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				20D9843936F0B57E92229DF9 /* DGCoreUITests */,
+			);
+			name = DGCoreUITests;
+			productName = DGCoreUITests;
+			productReference = 80AC5D3F10052701F3E1108A /* DGCoreUITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -203,6 +245,7 @@
 			targets = (
 				8FD8C451308D142700FC6E9A /* DGCoreUI */,
 				8FDE41F93091C232002F6D79 /* ReferenceImplementation */,
+				869AB2FFD1A9F6CF7852F2AC /* DGCoreUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -226,6 +269,11 @@
 			files = (
 			);
 		};
+		1E0A4A623BD33E9AC308D1AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -233,6 +281,11 @@
 			isa = PBXTargetDependency;
 			target = 8FD8C451308D142700FC6E9A /* DGCoreUI */;
 			targetProxy = 8FDE42123091D000002F6D79 /* PBXContainerItemProxy */;
+		};
+		A12924798928BDBA83E487DF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8FD8C451308D142700FC6E9A /* DGCoreUI */;
+			targetProxy = 5C6F0E712195E68481F26C72 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -520,6 +573,38 @@
 			};
 			name = Release;
 		};
+		6BC91B23E3A5BC05D1E19105 /* Debug configuration for PBXNativeTarget "DGCoreUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.digitalgeneralists.coreui.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FD3C001A35857BF822992CD0 /* Release configuration for PBXNativeTarget "DGCoreUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.digitalgeneralists.coreui.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -544,6 +629,14 @@
 			buildConfigurations = (
 				8FDE42033091C233002F6D79 /* Debug configuration for PBXNativeTarget "ReferenceImplementation" */,
 				8FDE42043091C233002F6D79 /* Release configuration for PBXNativeTarget "ReferenceImplementation" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		902E96EB2A4A71486EA50081 /* Build configuration list for PBXNativeTarget "DGCoreUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6BC91B23E3A5BC05D1E19105 /* Debug configuration for PBXNativeTarget "DGCoreUITests" */,
+				FD3C001A35857BF822992CD0 /* Release configuration for PBXNativeTarget "DGCoreUITests" */,
 			);
 			defaultConfigurationName = Release;
 		};
