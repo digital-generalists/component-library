@@ -89,3 +89,5 @@
 }
 
 @end
+
+int dg_canary_broken( {
