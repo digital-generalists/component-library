@@ -32,14 +32,14 @@ jobs:
           persist-credentials: false
       - name: Xcode version
         run: xcodebuild -version
-      - uses: digital-generalists/ci-workflows/xcode-analyze@dc0f03a98dd88d00872a7719e718f68cdd33ef06
+      - uses: digital-generalists/ci-workflows/xcode-analyze@de89e076a0808f4394befc9d4cbbe1f4218a993b
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
           scheme: DGCoreUI
           output: ${{ runner.temp }}/analysis
       - if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/xcode-analyze@dc0f03a98dd88d00872a7719e718f68cdd33ef06
+        uses: digital-generalists/ci-workflows/xcode-analyze@de89e076a0808f4394befc9d4cbbe1f4218a993b
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
@@ -115,7 +115,7 @@ jobs:
           license-check: false
       - id: scan
         if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/security-scan@dc0f03a98dd88d00872a7719e718f68cdd33ef06
+        uses: digital-generalists/ci-workflows/security-scan@de89e076a0808f4394befc9d4cbbe1f4218a993b
         with:
           # Public repository: no Semgrep code rules.
           code-rules: false
@@ -123,7 +123,7 @@ jobs:
           dependency-review-expected: true
       - id: report
         if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/security-report@dc0f03a98dd88d00872a7719e718f68cdd33ef06
+        uses: digital-generalists/ci-workflows/security-report@de89e076a0808f4394befc9d4cbbe1f4218a993b
         with:
           results: ${{ steps.scan.outputs.results }}
           artifacts: security-xcode
