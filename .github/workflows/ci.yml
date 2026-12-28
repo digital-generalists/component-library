@@ -32,14 +32,14 @@ jobs:
         run: xcodebuild -version
       # Xcode's analyzer comes first. Its result is uploaded before anything
       # runs the tests of the change.
-      - uses: digital-generalists/ci-workflows/xcode-analyze@de89e076a0808f4394befc9d4cbbe1f4218a993b
+      - uses: digital-generalists/ci-workflows/xcode-analyze@v1
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
           scheme: DGCoreUI
           output: ${{ runner.temp }}/analysis
       - if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/xcode-analyze@de89e076a0808f4394befc9d4cbbe1f4218a993b
+        uses: digital-generalists/ci-workflows/xcode-analyze@v1
         with:
           kind: project
           path: apple/ios/core-ui/DGCoreUI.xcodeproj
@@ -177,7 +177,7 @@ jobs:
           license-check: false
       - id: scan
         if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/security-scan@de89e076a0808f4394befc9d4cbbe1f4218a993b
+        uses: digital-generalists/ci-workflows/security-scan@v1
         with:
           # Public repository: no Semgrep code rules.
           code-rules: false
@@ -185,7 +185,7 @@ jobs:
           dependency-review-expected: true
       - id: report
         if: ${{ !cancelled() }}
-        uses: digital-generalists/ci-workflows/security-report@de89e076a0808f4394befc9d4cbbe1f4218a993b
+        uses: digital-generalists/ci-workflows/security-report@v1
         with:
           results: ${{ steps.scan.outputs.results }}
           artifacts: security-xcode
@@ -203,7 +203,7 @@ jobs:
       actions: read
       pull-requests: write
     steps:
-      - uses: digital-generalists/ci-workflows/security-comment@de89e076a0808f4394befc9d4cbbe1f4218a993b
+      - uses: digital-generalists/ci-workflows/security-comment@v1
         with:
           needs: ${{ toJSON(needs) }}
 
@@ -215,6 +215,6 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - uses: digital-generalists/ci-workflows/gate@de89e076a0808f4394befc9d4cbbe1f4218a993b
+      - uses: digital-generalists/ci-workflows/gate@v1
         with:
           needs: ${{ toJSON(needs) }}
