@@ -198,12 +198,46 @@ Releases are tagged `vX.Y.Z`. A push or merge to `main` deploys and publishes no
 
 Every pull request and every push to `main` ends in one check, `ci-ok`. It runs the `DGCoreUI` tests and builds the `ReferenceImplementation` scheme for the iOS simulator, without signing. The run states how many tests ran and shows the coverage of the `DGCoreUI` framework. A test file dropped into `apple/ios/core-ui/DGCoreUITests/` is enough to add a test. `ci-ok` is red when a test or another step fails or a job is skipped, and merging to `main` needs a pull request with a green `ci-ok`.
 
+### Security checks
+
+`ci-ok` also covers the job `security`, which reports on:
+
+- the Objective-C code, read by Xcode's static analyzer for the `DGCoreUI` and `ReferenceImplementation` schemes;
+- the workflow files, read by CodeQL;
+- the Objective-C and Swift files, checked for known unsafe patterns;
+- the packages, settings, shell scripts and workflows of the repository;
+- on a pull request, what GitHub's dependency review knows about the packages that the change adds.
+
+CodeQL does not read Objective-C; Xcode's analyzer does that part. CodeQL for Swift is left out because it does not support the Swift version of Xcode 27 yet, so the 5 Swift files are checked for patterns only.
+
+The analyzer's result comes from the job that builds the change, so a change to a build script or a project file has to be read with that in mind.
+
+Secrets are checked by GitGuardian on pull requests and on pushes, and GitHub's push protection refuses a push that holds a secret it recognises.
+
+| When | What it compares with |
+|---|---|
+| Pull request | The base branch: only what the change brings counts as new. The analyzer's findings, and CodeQL's before it has read `main`, are compared with the baseline. |
+| Push to `main` | The commit before the push, and the baseline for the analyzer and CodeQL. |
+| Mondays, and by hand (`security.yml`) | The baseline. All findings of `main` are listed. |
+
+The check turns red for a new finding of high, critical or unknown severity. For the analyzer, memory, null and security checks count as high, among them a null passed to, or returned by, something declared `nonnull`. Other findings are listed only. It is also red when a scan cannot run or be read, when an accepted finding has expired, and when GitGuardian does not report success. A push to `main` without a pull request is red until it has been scanned, see [a push without a pull request](https://github.com/digital-generalists/ci-workflows#a-push-without-a-pull-request).
+
+To accept a finding, add an entry to the list `accepted` in `.github/security-accept.json`. The report of a red run offers the line to paste:
+
+```json
+{"id": "<rule or advisory>", "path": "<file>", "package": "<package, if one>", "reason": "<why it is acceptable>", "expires": "YYYY-MM-DD"}
+```
+
+The reason and the date are required, and after the date the check is red again. The entry may be part of the pull request that brings the finding in. Dismissing an alert in GitHub's Security tab does not turn the check green.
+
+`.github/security-baseline.json` holds what was there when the scans came in. For CodeQL it holds alert numbers only. Those findings do not turn the check red; the summary of the weekly run lists them.
+
 ### Left out
 
 | Step | Why |
 |---|---|
 | Package publishing | A release is a tag. |
-| CodeQL analysis | CodeQL does not read Objective-C. Xcode's analyzer is planned instead. |
+| CodeQL for Swift | It does not support the Swift version of Xcode 27 yet. The 5 Swift files are checked for patterns only. |
 | Minimum coverage | Coverage is reported without a required level. |
 
 ## Acknowledgments
